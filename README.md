@@ -21,7 +21,7 @@ npm run local
 | What | Where |
 | --- | --- |
 | Shopper portal | http://localhost:3000 (try order `#1001` with `anna.schmidt@example.com`) |
-| Merchant ops | http://localhost:3000/ops (HTTP Basic auth, user `ops`, password printed on first run and stored as `OPS_PASSWORD` in `.env`) |
+| Merchant ops | http://localhost:3000/ops (no login: this is a demo) |
 | Emails | printed to the terminal; with `RESEND_API_KEY` set they are really sent |
 
 Seed dates are relative to the moment you seed. On another day run `npm run db:seed` to reset the data (this wipes the database).
@@ -83,7 +83,7 @@ The Member States apply their national implementing measures **from 19 June 2026
 - **Every transition writes a `status_event` in the same transaction.** Tested by making the event write fail and checking the state change rolled back.
 - **Database guards:** positive quantities, and a `CHECK` that a rejected return has a non-blank reason.
 - **No login for shoppers.** Order number + email must both match; the error is identical for an unknown order and a wrong email. Success sets a signed, httpOnly, 30-minute cookie that pins the session to that one order. Lookups are rate-limited per client IP (10 per minute, configurable).
-- **Ops** (`/ops/**`) is behind HTTP Basic auth in `src/proxy.ts`, re-verified inside each server action, which also gives the audit log a real actor (`ops:<user>`).
+- **Ops** (`/ops/**`) has no authentication, on purpose: this is a demo with made-up data. Every ops action is recorded in the audit log as the single actor `ops:demo`. A real deployment needs per-user login in front of `/ops` and real actor names.
 - **Time.** Stored as UTC (`timestamptz`). Shown in the viewer's locale and time zone in the browser (the server render and first client render use UTC, so hydration always matches). The browser's locale and IANA time zone are sent with the withdrawal and stored (`withdrawals.locale`, `withdrawals.time_zone`) so the acknowledgement email shows the timestamp in the shopper's own zone plus UTC.
 - **Differences from the data model in the brief** (all additive): `withdrawals.locale`, `withdrawals.time_zone`, and `status_events.order_id` (denormalised so the audit log can filter by order). `channel` and `reason_code` are Postgres enums.
 
@@ -135,7 +135,7 @@ Vitest: `tests/unit` (pure rules) and `tests/integration` (real PostgreSQL). Pla
 - **Placement and availability.** Art. 11a requires the function to be prominently displayed on the *online interface* and continuously available during the period; Art. 6(1)(h) requires telling consumers it exists and where. This app is the function; linking it from the shop, the order confirmation and the terms is up to the merchant, and uptime is up to the deployment.
 - **Email durability.** The email is sent right after commit, inside the request. If the process dies between commit and send there is no error row and no automatic retry: the withdrawal sits in `submitted` and shows in the ops queue with "Retry email". A transactional outbox plus a worker is the proper fix. A crash after a successful send but before the status update would send a second email on retry.
 - **Rate limiting** is in-memory per process and per IP (trusting `X-Forwarded-For`); behind several instances it needs a shared store and a trusted proxy.
-- **Ops auth** is a single shared Basic-auth credential: no roles, no per-user accounts, no CSRF token beyond Next.js server-action protections.
+- **Ops has no authentication** (deliberate, for the demo): anyone with the URL can use `/ops`, and all ops actions are logged as `ops:demo`.
 - **Not real integrations:** no Shopify API (data is Shopify-*shaped* and seeded), the carrier is mocked, "refunded" is a status only (no payment call).
 - **UI is English only** (dates and times are localised). No accessibility audit beyond labels and roles.
 - **e2e runs against `next dev` in Chromium only**, not a production build.
