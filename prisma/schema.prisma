@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url       = env("DATABASE_URL")
+  // Direct (non-pooled) connection: used by `prisma migrate` (PgBouncer breaks it). Same as DATABASE_URL locally.
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+enum OrderStatus {
+  processing
+  shipped
+  delivered
+  cancelled
+}
+
+enum WithdrawalStatus {
+  submitted
+  confirmation_sent
+}
+
+enum ReturnStatus {
+  return_created
+  received
+  refunded
+  rejected
+}
+
+enum WithdrawalChannel {
+  online_function
+}
+
+enum ReasonCode {
+  damaged
+  not_as_described
+  changed_mind
+  wrong_size
+  found_cheaper
+  other
+}
+
+enum EntityType {
+  withdrawal
+  return
+}
+
+model Order {
+  id           String      @id @default(uuid())
+  orderNumber  String      @unique @map("order_number")
+  email        String
+  customerName String      @map("customer_name")
+  placedAt     DateTime    @map("placed_at") @db.Timestamptz(3)
+  deliveredAt  DateTime?   @map("delivered_at") @db.Timestamptz(3)
+  status       OrderStatus
+  currency     String      @db.Char(3)
+  totalCents   Int         @map("total_cents")
+
+  items       OrderItem[]
+  withdrawals Withdrawal[]
+
+  @@index([email])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                      String    @id @default(uuid())
+  orderId                 String    @map("order_id")
+  sku                     String
+  title                   String
+  quantity                Int
+  priceCents              Int       @map("price_cents")
+  deliveredAt             DateTime? @map("delivered_at") @db.Timestamptz(3)
+  isDigital               Boolean   @default(false) @map("is_digital")
+  digitalConsentAt        DateTime? @map("digital_consent_at") @db.Timestamptz(3)
+  digitalAcknowledgedAt   DateTime? @map("digital_acknowledged_at") @db.Timestamptz(3)
+  digitalSupplyStartedAt  DateTime? @map("digital_supply_started_at") @db.Timestamptz(3)
+  isPersonalised          Boolean   @default(false) @map("is_personalised")
+  isFinalSale             Boolean   @default(false) @map("is_final_sale")
+  finalSaleNote           String?   @map("final_sale_note")
+
+  order           Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  withdrawalItems WithdrawalItem[]
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model Withdrawal {
+  id                 String            @id @default(uuid())
+  orderId            String            @map("order_id")
+  customerName       String            @map("customer_name")
+  confirmationEmail  String            @map("confirmation_email")
+  submittedAt        DateTime          @map("submitted_at") @db.Timestamptz(3)
+  channel            WithdrawalChannel @default(online_function)
+  reasonCode         ReasonCode?       @map("reason_code")
+  status             WithdrawalStatus  @default(submitted)
+  confirmationSentAt DateTime?         @map("confirmation_sent_at") @db.Timestamptz(3)
+  confirmationError  String?           @map("confirmation_error")
+  // Not in the brief: the shopper's locale / IANA time zone, so the acknowledgement email
+  // (and any retry of it) shows the timestamp in the shopper's own time zone.
+  locale             String?
+  timeZone           String?           @map("time_zone")
+
+  order  Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  items  WithdrawalItem[]
+  return Return?
+
+  @@index([orderId])
+  @@index([submittedAt])
+  @@map("withdrawals")
+}
+
+model WithdrawalItem {
+  id           String @id @default(uuid())
+  withdrawalId String @map("withdrawal_id")
+  orderItemId  String @map("order_item_id")
+  quantity     Int
+
+  withdrawal Withdrawal @relation(fields: [withdrawalId], references: [id], onDelete: Cascade)
+  orderItem  OrderItem  @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+
+  @@unique([withdrawalId, orderItemId])
+  @@index([orderItemId])
+  @@map("withdrawal_items")
+}
+
+model Return {
+  id              String       @id @default(uuid())
+  withdrawalId    String       @unique @map("withdrawal_id")
+  status          ReturnStatus @default(return_created)
+  labelUrl        String?      @map("label_url")
+  receivedAt      DateTime?    @map("received_at") @db.Timestamptz(3)
+  refundedAt      DateTime?    @map("refunded_at") @db.Timestamptz(3)
+  rejectionReason String?      @map("rejection_reason")
+
+  withdrawal Withdrawal @relation(fields: [withdrawalId], references: [id], onDelete: Cascade)
+
+  @@map("returns")
+}
+
+model StatusEvent {
+  id         String     @id @default(uuid())
+  entityType EntityType @map("entity_type")
+  entityId   String     @map("entity_id")
+  // Denormalised (not in the brief) so the audit log can be filtered by order cheaply.
+  orderId    String     @map("order_id")
+  fromStatus String?    @map("from_status")
+  toStatus   String     @map("to_status")
+  actor      String
+  createdAt  DateTime   @map("created_at") @db.Timestamptz(3)
+
+  @@index([orderId, createdAt])
+  @@index([entityType, entityId])
+  @@map("status_events")
+}
