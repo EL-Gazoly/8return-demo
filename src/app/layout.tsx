@@ -1,15 +1,33 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
+import { BRAND, siteUrl } from "@/lib/brand";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Returns portal: withdraw from a contract",
-  description: "Withdraw from an online purchase and track your withdrawal and return.",
+  metadataBase: siteUrl(),
+  title: { default: `${BRAND.title} | Demo for 8returns`, template: "%s | Returns portal demo" },
+  description: BRAND.description,
+  applicationName: BRAND.siteName,
+  openGraph: {
+    type: "website",
+    siteName: BRAND.siteName,
+    title: `${BRAND.title} | Demo for 8returns`,
+    description: BRAND.description,
+    locale: "en",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.title} | Demo for 8returns`,
+    description: BRAND.description,
+  },
+  robots: { index: false, follow: false },
 };
+
+export const viewport: Viewport = { themeColor: BRAND.navy };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -21,10 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="sticky top-0 z-10 border-b border-zinc-200/80 bg-white/80 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
             <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-              <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-600 text-white">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+              <span className="flex items-center rounded-lg bg-[#051923] px-3 py-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/8returns_Logo.svg" alt="8returns" width={105} height={18} className="h-[18px] w-auto" />
               </span>
-              Returns portal
+              <span className="hidden text-base sm:inline">Returns portal</span>
             </Link>
             <nav className="flex gap-1 text-sm text-zinc-600">
               <Link href="/" className="rounded-md px-3 py-1.5 hover:bg-zinc-100 hover:text-zinc-900">Withdraw or track</Link>
