@@ -15,6 +15,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <div className="bg-indigo-600 px-4 py-1.5 text-center text-xs font-medium text-white">
+          Demo only: sample data, not a real shop.
+        </div>
         <header className="sticky top-0 z-10 border-b border-zinc-200/80 bg-white/80 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
             <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
@@ -32,6 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>
         <footer className="border-t border-zinc-200 py-4 text-center text-xs text-zinc-500">
           Demo shop. Withdrawal function under Art. 11a of Directive 2011/83/EU.
+          <br />
+          Created by Adham ElGazoly.
         </footer>
       </body>
     </html>
