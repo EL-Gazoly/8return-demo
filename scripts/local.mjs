@@ -18,13 +18,10 @@ function run(cmd, args) {
   }
 }
 
-let opsPassword = null;
 if (!existsSync(".env")) {
   copyFileSync(".env.example", ".env");
-  opsPassword = randomBytes(12).toString("hex");
   const env = readFileSync(".env", "utf8")
-    .replace(/^SESSION_SECRET=.*$/m, `SESSION_SECRET="${randomBytes(32).toString("hex")}"`)
-    .replace(/^OPS_PASSWORD=.*$/m, `OPS_PASSWORD="${opsPassword}"`);
+    .replace(/^SESSION_SECRET=.*$/m, `SESSION_SECRET="${randomBytes(32).toString("hex")}"`);
   writeFileSync(".env", env);
   console.log("✔ Created .env with freshly generated secrets (it is git-ignored).");
 }
@@ -38,13 +35,10 @@ run("docker", ["compose", "up", "-d", "--wait", "db"]);
 run("npx", ["prisma", "migrate", "deploy"]);
 run("npx", ["tsx", "--env-file=.env", "prisma/seed.ts", "--if-empty"]);
 
-const env = readFileSync(".env", "utf8");
-const user = /^OPS_USER="?([^"\n]*)"?$/m.exec(env)?.[1] || "ops";
 console.log("\n──────────────────────────────────────────────────────────────");
 console.log(" Shopper portal : http://localhost:3000");
 console.log("   try order #1001 with anna.schmidt@example.com");
-console.log(" Merchant ops   : http://localhost:3000/ops   (HTTP Basic auth)");
-console.log(`   user ${user}, password ${opsPassword ?? "see OPS_PASSWORD in .env"}`);
+console.log(" Merchant ops   : http://localhost:3000/ops     (no login, demo)");
 console.log(" Emails         : logged to this console (set RESEND_API_KEY to really send)");
 console.log("──────────────────────────────────────────────────────────────\n");
 

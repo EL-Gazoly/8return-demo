@@ -223,7 +223,7 @@ async function main(): Promise<void> {
     );
     if (r.kind !== "created") throw new Error(`Seed withdrawal 2 failed: ${JSON.stringify(r)}`);
     clock = ago(1, 20);
-    await createReturn(r.withdrawalId, "ops:ops", deps(okEmail));
+    await createReturn(r.withdrawalId, "ops:demo", deps(okEmail));
   }
 
   // 3) Full withdrawal, confirmed, return received (refund pending).
@@ -238,9 +238,9 @@ async function main(): Promise<void> {
     if (r.kind !== "created") throw new Error(`Seed withdrawal 3 failed: ${JSON.stringify(r)}`);
     const d = deps(okEmail);
     clock = ago(3, 20);
-    const { returnId } = await createReturn(r.withdrawalId, "ops:ops", d);
+    const { returnId } = await createReturn(r.withdrawalId, "ops:demo", d);
     clock = ago(0, 6);
-    await advanceReturn(returnId, "received", {}, "ops:ops", d);
+    await advanceReturn(returnId, "received", {}, "ops:demo", d);
   }
 
   const counts = {
