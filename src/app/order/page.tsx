@@ -21,13 +21,13 @@ export default async function OrderPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Order {order.orderNumber}</h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-navy/70">
             {order.customerName} · placed <LocalTime iso={order.placedAt.toISOString()} /> ·{" "}
             {formatMoney(order.totalCents, order.currency)}
           </p>
         </div>
         <form action={endSessionAction}>
-          <button className="text-sm text-zinc-500 underline hover:text-zinc-800" type="submit">Not your order? Start over</button>
+          <button className="text-sm text-navy/60 underline hover:text-navy" type="submit">Not your order? Start over</button>
         </form>
       </div>
 
@@ -51,7 +51,7 @@ export default async function OrderPage() {
 
       <Card className="overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-zinc-200 bg-zinc-50 text-xs uppercase tracking-wide text-zinc-500">
+          <thead className="border-b border-navy/15 bg-mist text-xs uppercase tracking-wide text-navy/60">
             <tr>
               <th className="px-4 py-3">Item</th>
               <th className="px-4 py-3">Qty</th>
@@ -59,19 +59,19 @@ export default async function OrderPage() {
               <th className="px-4 py-3">Can you withdraw?</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100">
+          <tbody className="divide-y divide-navy/15">
             {order.items.map((item) => {
               const a = byId.get(item.id)!;
               return (
                 <tr key={item.id} data-testid={`item-${item.sku}`}>
                   <td className="px-4 py-3">
                     <div className="font-medium">{item.title}</div>
-                    <div className="text-xs text-zinc-500">{item.sku}</div>
+                    <div className="text-xs text-navy/60">{item.sku}</div>
                   </td>
                   <td className="px-4 py-3">
                     {item.quantity}
                     {a.withdrawnQuantity > 0 && (
-                      <div className="text-xs text-zinc-500">{a.withdrawnQuantity} already withdrawn</div>
+                      <div className="text-xs text-navy/60">{a.withdrawnQuantity} already withdrawn</div>
                     )}
                   </td>
                   <td className="px-4 py-3">{formatMoney(item.priceCents, order.currency)}</td>
@@ -81,7 +81,7 @@ export default async function OrderPage() {
                     ) : (
                       <div>
                         <Badge tone="red">No</Badge>
-                        <p className="mt-1 max-w-xs text-xs text-zinc-600">{a.explanation}</p>
+                        <p className="mt-1 max-w-xs text-xs text-navy/70">{a.explanation}</p>
                       </div>
                     )}
                   </td>
@@ -103,7 +103,7 @@ export default async function OrderPage() {
         )}
       </div>
       {!assessment.anyEligible && (
-        <p className="text-sm text-zinc-600">
+        <p className="text-sm text-navy/70">
           Nothing in this order can be withdrawn from online. If you think this is wrong, contact the shop and mention
           your order number.
         </p>

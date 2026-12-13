@@ -41,7 +41,7 @@ export default async function StatusPage({ searchParams }: PageProps<"/status">)
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Your withdrawals</h1>
-          <p className="mt-1 text-sm text-zinc-600">Order {order.orderNumber}</p>
+          <p className="mt-1 text-sm text-navy/70">Order {order.orderNumber}</p>
         </div>
         <Link href="/order" className="text-sm underline">Back to your order</Link>
       </div>
@@ -65,7 +65,7 @@ export default async function StatusPage({ searchParams }: PageProps<"/status">)
 
       {withdrawals.length === 0 && (
         <Card>
-          <p className="text-sm text-zinc-600">You have not made a withdrawal for this order.</p>
+          <p className="text-sm text-navy/70">You have not made a withdrawal for this order.</p>
         </Card>
       )}
 
@@ -77,7 +77,7 @@ export default async function StatusPage({ searchParams }: PageProps<"/status">)
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="font-semibold">Withdrawal {w.id.slice(0, 8).toUpperCase()}</h2>
-                  <p className="text-sm text-zinc-600">
+                  <p className="text-sm text-navy/70">
                     Submitted <LocalTime iso={w.submittedAt.toISOString()} long />
                   </p>
                 </div>
@@ -89,10 +89,10 @@ export default async function StatusPage({ searchParams }: PageProps<"/status">)
 
               <ul className="text-sm">
                 {w.items.map((i) => (
-                  <li key={i.id}>{i.quantity} × {i.orderItem.title} <span className="text-zinc-500">({i.orderItem.sku})</span></li>
+                  <li key={i.id}>{i.quantity} × {i.orderItem.title} <span className="text-navy/60">({i.orderItem.sku})</span></li>
                 ))}
               </ul>
-              <p className="text-sm text-zinc-600">
+              <p className="text-sm text-navy/70">
                 Confirmation email: {w.confirmationEmail}
                 {w.reasonCode && <> · Reason: {REASON_LABELS[w.reasonCode as ReasonCodeValue]}</>}
               </p>
@@ -125,13 +125,13 @@ export default async function StatusPage({ searchParams }: PageProps<"/status">)
 
               <div>
                 <h3 className="mb-2 text-sm font-medium">History</h3>
-                <ol className="space-y-1 border-l border-zinc-200 pl-4 text-sm">
+                <ol className="space-y-1 border-l border-navy/15 pl-4 text-sm">
                   {[...eventsFor(w.id), ...(w.return ? eventsFor(w.return.id) : [])]
                     .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
                     .map((e) => (
                       <li key={e.id}>
                         <span className="font-medium">{EVENT_LABELS[`${e.entityType}:${e.toStatus}`] ?? e.toStatus}</span>{" "}
-                        <span className="text-zinc-500"><LocalTime iso={e.createdAt.toISOString()} /></span>
+                        <span className="text-navy/60"><LocalTime iso={e.createdAt.toISOString()} /></span>
                       </li>
                     ))}
                 </ol>

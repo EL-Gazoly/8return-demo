@@ -43,7 +43,7 @@ export function RejectForm({ action, returnId }: { action: Action; returnId: str
         <input type="hidden" name="to" value="rejected" />
         <label htmlFor={`reason-${returnId}`} className="font-medium">Reason (required)</label>
         <input id={`reason-${returnId}`} name="rejectionReason" required minLength={3} className={`${inputClass} !py-1 !text-xs`} placeholder="e.g. item used, not just inspected" />
-        <button type="submit" disabled={pending} className="rounded-md bg-red-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-800 disabled:opacity-50">
+        <button type="submit" disabled={pending} className="rounded-full bg-brand-red px-4 py-1.5 text-xs font-medium text-white hover:bg-red-800 disabled:opacity-50">
           Reject return
         </button>
         {state.error && <span role="alert" className="text-red-700">{state.error}</span>}

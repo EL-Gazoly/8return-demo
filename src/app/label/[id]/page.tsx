@@ -25,15 +25,15 @@ export default async function LabelPage({ params }: PageProps<"/label/[id]">) {
   const { trackingCode } = createMockLabel(ret.id);
   return (
     <div className="mx-auto max-w-md rounded-lg border-2 border-dashed border-zinc-400 bg-white p-6 font-mono text-sm">
-      <p className="text-xs uppercase text-zinc-500">MockCarrier · return label (demo, not a real shipment)</p>
+      <p className="text-xs uppercase text-navy/60">MockCarrier · return label (demo, not a real shipment)</p>
       <p className="mt-3 text-2xl font-bold tracking-widest" data-testid="tracking-code">{trackingCode}</p>
       <div className="mt-4 h-12 bg-[repeating-linear-gradient(90deg,#111_0_2px,#fff_2px_5px)]" aria-hidden />
       <dl className="mt-4 space-y-1">
-        <div><dt className="inline text-zinc-500">Order: </dt><dd className="inline">{ret.withdrawal.order.orderNumber}</dd></div>
-        <div><dt className="inline text-zinc-500">From: </dt><dd className="inline">{ret.withdrawal.customerName}</dd></div>
-        <div><dt className="inline text-zinc-500">To: </dt><dd className="inline">Returns Dept., 12 Warehouse Road, 1000 Brussels, BE</dd></div>
+        <div><dt className="inline text-navy/60">Order: </dt><dd className="inline">{ret.withdrawal.order.orderNumber}</dd></div>
+        <div><dt className="inline text-navy/60">From: </dt><dd className="inline">{ret.withdrawal.customerName}</dd></div>
+        <div><dt className="inline text-navy/60">To: </dt><dd className="inline">Returns Dept., 12 Warehouse Road, 1000 Brussels, BE</dd></div>
       </dl>
-      <ul className="mt-4 border-t border-zinc-300 pt-3">
+      <ul className="mt-4 border-t border-navy/15 pt-3">
         {ret.withdrawal.items.map((i) => (
           <li key={i.id}>{i.quantity} × {i.orderItem.title}</li>
         ))}

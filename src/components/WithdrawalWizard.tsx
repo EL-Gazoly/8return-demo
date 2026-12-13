@@ -73,9 +73,9 @@ export function WithdrawalWizard({ orderNumber, defaultName, defaultEmail, items
   return (
     <div className="space-y-5">
       <ol className="flex items-center gap-3 text-sm" aria-label="Progress">
-        <li className={`rounded-full px-3 py-1 ${step === 1 ? "bg-indigo-600 font-semibold text-white" : "bg-indigo-100 text-indigo-700"}`}>1. Your withdrawal</li>
+        <li className={`rounded-full px-3 py-1 ${step === 1 ? "bg-navy font-semibold text-white" : "bg-lime text-navy"}`}>1. Your withdrawal</li>
         <li aria-hidden className="h-px w-8 bg-zinc-300" />
-        <li className={`rounded-full px-3 py-1 ${step === 2 ? "bg-indigo-600 font-semibold text-white" : "bg-zinc-200 text-zinc-500"}`}>2. Confirm</li>
+        <li className={`rounded-full px-3 py-1 ${step === 2 ? "bg-navy font-semibold text-white" : "bg-white text-navy/50"}`}>2. Confirm</li>
       </ol>
 
       {error && <Callout tone="red">{error}</Callout>}
@@ -94,29 +94,29 @@ export function WithdrawalWizard({ orderNumber, defaultName, defaultEmail, items
                 <input id="confirmEmail" type="email" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
               </div>
             </div>
-            <p className="text-sm text-zinc-600">Contract: order <strong>{orderNumber}</strong></p>
+            <p className="text-sm text-navy/70">Contract: order <strong>{orderNumber}</strong></p>
           </Card>
 
           <Card className="space-y-3">
             <h2 className="font-semibold">What do you withdraw from?</h2>
-            <ul className="divide-y divide-zinc-100">
+            <ul className="divide-y divide-navy/15">
               {items.map((item) => (
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3" data-testid={`wizard-item-${item.sku}`}>
                   <div>
                     <div className="font-medium">{item.title}</div>
-                    <div className="text-xs text-zinc-500">{item.sku} · {item.priceLabel}</div>
-                    {!item.eligible && <p className="mt-1 text-xs text-zinc-600">{item.explanation}</p>}
+                    <div className="text-xs text-navy/60">{item.sku} · {item.priceLabel}</div>
+                    {!item.eligible && <p className="mt-1 text-xs text-navy/70">{item.explanation}</p>}
                   </div>
                   {item.eligible ? (
                     <div className="flex items-center gap-2">
-                      <label htmlFor={`qty-${item.id}`} className="text-sm text-zinc-600">Quantity (up to {item.remaining})</label>
+                      <label htmlFor={`qty-${item.id}`} className="text-sm text-navy/70">Quantity (up to {item.remaining})</label>
                       <input
                         id={`qty-${item.id}`}
                         type="number"
                         min={0}
                         max={item.remaining}
                         step={1}
-                        className="w-20 rounded-md border border-zinc-300 px-2 py-1 text-sm"
+                        className="w-20 rounded-md border border-navy/15 px-2 py-1 text-sm"
                         value={qty[item.id] ?? 0}
                         onChange={(e) => setQuantity(item, Number(e.target.value))}
                       />
@@ -135,14 +135,14 @@ export function WithdrawalWizard({ orderNumber, defaultName, defaultEmail, items
           </Card>
 
           <Card className="space-y-2">
-            <label htmlFor="reason" className="block font-semibold">Reason <span className="font-normal text-zinc-500">(optional)</span></label>
+            <label htmlFor="reason" className="block font-semibold">Reason <span className="font-normal text-navy/60">(optional)</span></label>
             <select id="reason" className={inputClass} value={reason} onChange={(e) => setReason(e.target.value as ReasonCodeValue | "")}>
               <option value="">I would rather not say</option>
               {REASON_CODES.map((c) => (
                 <option key={c} value={c}>{REASON_LABELS[c]}</option>
               ))}
             </select>
-            <p className="text-xs text-zinc-500">You do not need to give a reason.</p>
+            <p className="text-xs text-navy/60">You do not need to give a reason.</p>
           </Card>
 
           <button type="submit" className={buttonClass}>Review your withdrawal</button>
@@ -152,21 +152,21 @@ export function WithdrawalWizard({ orderNumber, defaultName, defaultEmail, items
           <Card className="space-y-3" >
             <h2 className="font-semibold">Check your withdrawal statement</h2>
             <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[10rem_1fr]">
-              <dt className="text-zinc-500">Name</dt><dd data-testid="review-name">{name}</dd>
-              <dt className="text-zinc-500">Contract</dt><dd>Order {orderNumber}</dd>
-              <dt className="text-zinc-500">Withdrawing from</dt>
+              <dt className="text-navy/60">Name</dt><dd data-testid="review-name">{name}</dd>
+              <dt className="text-navy/60">Contract</dt><dd>Order {orderNumber}</dd>
+              <dt className="text-navy/60">Withdrawing from</dt>
               <dd>
                 <ul>
                   {selected.map((i) => (
-                    <li key={i.id}>{qty[i.id]} × {i.title} <span className="text-zinc-500">({i.sku})</span></li>
+                    <li key={i.id}>{qty[i.id]} × {i.title} <span className="text-navy/60">({i.sku})</span></li>
                   ))}
                 </ul>
               </dd>
-              <dt className="text-zinc-500">Confirmation sent to</dt><dd data-testid="review-email">{email}</dd>
-              <dt className="text-zinc-500">Reason</dt><dd>{reason ? REASON_LABELS[reason] : "None given"}</dd>
+              <dt className="text-navy/60">Confirmation sent to</dt><dd data-testid="review-email">{email}</dd>
+              <dt className="text-navy/60">Reason</dt><dd>{reason ? REASON_LABELS[reason] : "None given"}</dd>
             </dl>
           </Card>
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-navy/70">
             Your withdrawal is only sent once you choose <strong>Confirm withdrawal</strong>. We will then email you an
             acknowledgement with the date and time.
           </p>

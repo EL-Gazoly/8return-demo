@@ -23,7 +23,7 @@ export default async function OpsQueuePage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Withdrawals queue</h1>
-        <p className="mt-1 text-sm text-zinc-600">
+        <p className="mt-1 text-sm text-navy/70">
           A withdrawal is the customer&apos;s legal declaration; a return is the logistics that follows. Rejecting a
           return never undoes the withdrawal.
         </p>
@@ -31,7 +31,7 @@ export default async function OpsQueuePage() {
 
       <Card className="overflow-x-auto p-0">
         <table className="w-full min-w-[64rem] text-left text-sm" data-testid="ops-queue">
-          <thead className="border-b border-zinc-200 bg-zinc-50 text-xs uppercase tracking-wide text-zinc-500">
+          <thead className="border-b border-navy/15 bg-mist text-xs uppercase tracking-wide text-navy/60">
             <tr>
               <th className="px-3 py-3">Submitted</th>
               <th className="px-3 py-3">Order</th>
@@ -42,9 +42,9 @@ export default async function OpsQueuePage() {
               <th className="px-3 py-3">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100 align-top">
+          <tbody className="divide-y divide-navy/15 align-top">
             {withdrawals.length === 0 && (
-              <tr><td colSpan={7} className="px-3 py-6 text-center text-zinc-500">No withdrawals yet.</td></tr>
+              <tr><td colSpan={7} className="px-3 py-6 text-center text-navy/60">No withdrawals yet.</td></tr>
             )}
             {withdrawals.map((w) => {
               const ret = w.return;
@@ -57,7 +57,7 @@ export default async function OpsQueuePage() {
                   <td className="px-3 py-3 whitespace-nowrap"><LocalTime iso={w.submittedAt.toISOString()} /></td>
                   <td className="px-3 py-3">
                     <div className="font-medium">{w.order.orderNumber}</div>
-                    <div className="text-xs text-zinc-500">{w.customerName}</div>
+                    <div className="text-xs text-navy/60">{w.customerName}</div>
                   </td>
                   <td className="px-3 py-3">
                     <ul className="space-y-2">
@@ -77,7 +77,7 @@ export default async function OpsQueuePage() {
                       ))}
                     </ul>
                   </td>
-                  <td className="px-3 py-3 text-zinc-700">{w.reasonCode ? REASON_LABELS[w.reasonCode as ReasonCodeValue] : <span className="text-zinc-400">none given</span>}</td>
+                  <td className="px-3 py-3 text-navy/80">{w.reasonCode ? REASON_LABELS[w.reasonCode as ReasonCodeValue] : <span className="text-navy/40">none given</span>}</td>
                   <td className="px-3 py-3">
                     <div className="flex flex-col items-start gap-1">
                       <Badge tone={withdrawalTone(w.status)}>Withdrawal: {STATUS_LABELS[w.status]}</Badge>
@@ -92,14 +92,14 @@ export default async function OpsQueuePage() {
                   </td>
                   <td className="px-3 py-3">
                     {ret?.status === "refunded" ? (
-                      <span className="text-xs text-zinc-500">Refunded</span>
+                      <span className="text-xs text-navy/60">Refunded</span>
                     ) : (
                       <div>
                         <div className={overdue ? "font-semibold text-red-700" : ""} data-testid="refund-due">
                           {formatDate(due, "en-GB", "UTC")}
                           {overdue && " (overdue)"}
                         </div>
-                        <p className="mt-0.5 max-w-[11rem] text-xs text-zinc-500">
+                        <p className="mt-0.5 max-w-[11rem] text-xs text-navy/60">
                           14 days from withdrawal. May be withheld until the goods arrive or proof of dispatch is shown.
                         </p>
                       </div>
@@ -108,7 +108,7 @@ export default async function OpsQueuePage() {
                   <td className="px-3 py-3">
                     <div className="flex flex-col items-start gap-2">
                       {w.status === "submitted" && (
-                        <RetryEmailForm action={retryEmailOpsAction} withdrawalId={w.id} label="Retry email" />
+                        <RetryEmailForm action={retryEmailOpsAction} withdrawalId={w.id} label="Retry email" compact />
                       )}
                       {!ret && <OpsButton action={createReturnAction} fields={{ withdrawalId: w.id }} label="Create return label" />}
                       {ret?.labelUrl && <a href={ret.labelUrl} className="text-xs underline">View label</a>}
