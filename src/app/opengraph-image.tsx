@@ -23,7 +23,7 @@ export default async function Image() {
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <img src={logo} width={284} height={48} alt="" />
-          <div style={{ display: "flex", padding: "8px 20px", borderRadius: 999, background: "#4f46e5", fontSize: 24, fontWeight: 600 }}>
+          <div style={{ display: "flex", padding: "8px 20px", borderRadius: 999, background: "#cfff69", color: "#051923", fontSize: 24, fontWeight: 600 }}>
             Demo only
           </div>
         </div>

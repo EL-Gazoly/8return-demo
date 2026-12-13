@@ -14,22 +14,22 @@ const EXAMPLES: { key: ScenarioKey; what: string }[] = [
 /** Shown on the lookup page: what this is, and data to try it with. */
 export function DemoNotice() {
   return (
-    <aside className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-5 text-sm text-indigo-950" aria-label="Demo information">
-      <p className="font-semibold">Demo only</p>
-      <p className="mt-1 text-indigo-900/80">
+    <aside className="rounded-2xl bg-navy p-6 text-sm text-white" aria-label="Demo information">
+      <p className="font-semibold text-lime">Demo only</p>
+      <p className="mt-1 text-white/75">
         This is a demonstration project, not a real shop. All orders and customers are made-up sample data, and no real
         emails are sent. To try it, use one of these orders:
       </p>
-      <div className="mt-3 overflow-x-auto rounded-lg border border-indigo-200 bg-white">
+      <div className="mt-3 overflow-x-auto rounded-xl bg-white">
         <table className="w-full text-left text-xs">
-          <thead className="bg-indigo-50 uppercase tracking-wide text-indigo-800">
+          <thead className="bg-mist uppercase tracking-wide text-teal">
             <tr>
               <th className="px-3 py-2">Order</th>
               <th className="px-3 py-2">Email</th>
               <th className="px-3 py-2">Shows</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-indigo-100 text-zinc-700">
+          <tbody className="divide-y divide-navy/10 text-navy">
             {EXAMPLES.map(({ key, what }) => (
               <tr key={key}>
                 <td className="px-3 py-2 font-mono">{SCENARIOS[key].orderNumber}</td>
