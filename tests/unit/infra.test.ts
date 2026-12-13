@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkRateLimit, resetRateLimits } from "@/server/rate-limit";
 import { signSession, verifySession } from "@/server/session";
-import { verifyBasicAuth } from "@/server/ops-auth";
 import { buildAcknowledgementEmail } from "@/server/email";
 
 describe("lookup rate limit", () => {
@@ -37,19 +36,6 @@ describe("order session cookie", () => {
     expect(verifySession(`${forged}.${sig}`, secret, 1000)).toBeNull();
     expect(verifySession(`${body}.`, secret, 1000)).toBeNull();
     expect(verifySession("garbage", secret, 1000)).toBeNull();
-  });
-});
-
-describe("ops basic auth", () => {
-  const expected = { user: "ops", password: "secret-pass" };
-  const header = (s: string) => `Basic ${Buffer.from(s).toString("base64")}`;
-  it("accepts only the exact credentials", () => {
-    expect(verifyBasicAuth(header("ops:secret-pass"), expected)).toBe("ops");
-    expect(verifyBasicAuth(header("ops:wrong"), expected)).toBeNull();
-    expect(verifyBasicAuth(header("root:secret-pass"), expected)).toBeNull();
-    expect(verifyBasicAuth(null, expected)).toBeNull();
-    expect(verifyBasicAuth("Bearer abc", expected)).toBeNull();
-    expect(verifyBasicAuth(header("nocolon"), expected)).toBeNull();
   });
 });
 

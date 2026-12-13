@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 import { E2E_DATABASE_URL } from "./scripts/db-utils";
-import { E2E_BASE_URL, E2E_OPS_PASSWORD, E2E_OPS_USER, E2E_PORT, E2E_SESSION_SECRET } from "./e2e/env";
+import { E2E_BASE_URL, E2E_PORT, E2E_SESSION_SECRET } from "./e2e/env";
 
 export default defineConfig({
   testDir: "e2e",
@@ -29,8 +29,6 @@ export default defineConfig({
     env: {
       DATABASE_URL: E2E_DATABASE_URL,
       SESSION_SECRET: E2E_SESSION_SECRET,
-      OPS_USER: E2E_OPS_USER,
-      OPS_PASSWORD: E2E_OPS_PASSWORD,
       RESEND_API_KEY: "",
       NEXT_DIST_DIR: ".next-e2e",
       NEXT_TELEMETRY_DISABLED: "1",

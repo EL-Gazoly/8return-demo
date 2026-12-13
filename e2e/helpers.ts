@@ -1,6 +1,6 @@
 import { test as base, expect, type APIRequestContext, type Browser, type Page } from "@playwright/test";
 import { SCENARIOS, type ScenarioKey } from "../prisma/seed-data";
-import { E2E_BASE_URL, E2E_OPS_PASSWORD, E2E_OPS_USER } from "./env";
+import { E2E_BASE_URL } from "./env";
 
 const octet = () => 1 + Math.floor(Math.random() * 254);
 
@@ -12,8 +12,6 @@ export const test = base.extend({
   },
 });
 export { expect };
-
-export const opsCredentials = { username: E2E_OPS_USER, password: E2E_OPS_PASSWORD };
 
 export async function lookup(page: Page, key: ScenarioKey): Promise<void> {
   const s = SCENARIOS[key];

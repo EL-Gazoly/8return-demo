@@ -13,8 +13,6 @@ export default defineConfig({
       DATABASE_URL: TEST_DATABASE_URL,
       // Test-only values: they exist solely so the env schema validates under Vitest.
       SESSION_SECRET: "test-session-secret-test-session-secret",
-      OPS_USER: "ops",
-      OPS_PASSWORD: "test-ops-password",
       WINDOW_TIME_ZONE: "Europe/Brussels",
     },
   },

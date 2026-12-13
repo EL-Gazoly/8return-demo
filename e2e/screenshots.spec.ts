@@ -1,6 +1,6 @@
 import path from "node:path";
 import { SCENARIOS } from "../prisma/seed-data";
-import { confirmWithdrawal, expect, fillStatement, lookup, opsCredentials, test, withdrawInNewContext } from "./helpers";
+import { confirmWithdrawal, expect, fillStatement, lookup, test, withdrawInNewContext } from "./helpers";
 
 const OUT = path.join(__dirname, "..", "docs", "screenshots");
 const shot = (name: string) => path.join(OUT, `${name}.png`);
@@ -25,7 +25,7 @@ test("shopper flow", async ({ page }) => {
 });
 
 test.describe("ops", () => {
-  test.use({ httpCredentials: opsCredentials, viewport: { width: 1480, height: 900 } });
+  test.use({ viewport: { width: 1480, height: 900 } });
 
   test("queue and audit log", async ({ page, browser }) => {
     await withdrawInNewContext(browser, "final_sale", { items: { "JK-CLR-L": 1 }, reason: "Wrong size or fit" });

@@ -1,17 +1,7 @@
 import { SCENARIOS } from "../prisma/seed-data";
-import { expect, lookup, opsCredentials, setEmailOutage, test, withdrawInNewContext } from "./helpers";
-
-test.describe("ops without credentials", () => {
-  test("is not reachable", async ({ playwright, baseURL }) => {
-    const anon = await playwright.request.newContext({ baseURL });
-    expect((await anon.get("/ops")).status()).toBe(401);
-    expect((await anon.get("/ops/audit")).status()).toBe(401);
-    await anon.dispose();
-  });
-});
+import { expect, lookup, setEmailOutage, test, withdrawInNewContext } from "./helpers";
 
 test.describe("ops queue", () => {
-  test.use({ httpCredentials: opsCredentials });
   const row = (page: import("@playwright/test").Page, order: string) =>
     page.locator(`[data-testid="ops-row"][data-order="${order}"]`);
 
@@ -104,7 +94,6 @@ test.describe("ops queue", () => {
 });
 
 test.describe("audit log", () => {
-  test.use({ httpCredentials: opsCredentials });
 
   test("lists status changes with actor and timestamp, filterable by order", async ({ page }) => {
     await page.goto("/ops/audit");
@@ -120,7 +109,7 @@ test.describe("audit log", () => {
     const body = (await rows.allInnerTexts()).join("\n");
     expect(body).toMatch(/\(new\) → Submitted[\s\S]*shopper/);
     expect(body).toMatch(/Submitted → Confirmation sent[\s\S]*system/);
-    expect(body).toMatch(/\(new\) → Return created[\s\S]*ops:ops/);
+    expect(body).toMatch(/\(new\) → Return created[\s\S]*ops:demo/);
     await expect(rows.first().locator("time")).toHaveAttribute("datetime", /\d{4}-\d{2}-\d{2}T/);
   });
 
