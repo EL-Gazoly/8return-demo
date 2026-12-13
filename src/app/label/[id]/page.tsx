@@ -1,14 +1,10 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { getEnv } from "@/lib/env";
 import { createMockLabel } from "@/server/mock-carrier";
-import { verifyBasicAuth } from "@/server/ops-auth";
-import { getSessionOrderId } from "@/server/session";
 
 export const dynamic = "force-dynamic";
 
-/** Printable mock carrier label. Visible to the shopper who owns the order, and to ops. */
+/** Printable mock carrier label. Demo: anyone with the link can open it (no login). */
 export default async function LabelPage({ params }: PageProps<"/label/[id]">) {
   const { id } = await params;
   const ret = await prisma.return.findUnique({
@@ -16,11 +12,6 @@ export default async function LabelPage({ params }: PageProps<"/label/[id]">) {
     include: { withdrawal: { include: { order: true, items: { include: { orderItem: true } } } } },
   });
   if (!ret) notFound();
-
-  const env = getEnv();
-  const isOps = verifyBasicAuth((await headers()).get("authorization"), { user: env.OPS_USER, password: env.OPS_PASSWORD }) !== null;
-  const sessionOrder = await getSessionOrderId();
-  if (!isOps && sessionOrder !== ret.withdrawal.orderId) notFound();
 
   const { trackingCode } = createMockLabel(ret.id);
   return (
